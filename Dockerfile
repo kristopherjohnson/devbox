@@ -23,7 +23,7 @@ ENV TZ=UTC
 # ---------------------------------------------------------------------------
 RUN apt-get update && apt-get install -y --no-install-recommends \
     # Core utilities
-    ca-certificates curl wget git git-lfs sudo htop less jq openssl \
+    ca-certificates curl wget git git-lfs sudo htop less jq openssl openssh-client procps iproute2 \
     # Editors
     vim nano \
     # Network / remote access

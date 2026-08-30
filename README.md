@@ -94,6 +94,23 @@ ssh -p 2222 dev@localhost
 mosh dev@localhost --ssh="ssh -p 2222"
 ```
 
+## VSCode DevContainer
+
+This image can be used as a [VSCode DevContainer](https://code.visualstudio.com/docs/devcontainers/containers).
+Open the repository in VSCode, run **Dev Containers: Reopen in Container**, and select the `ARM64 DevBox` configuration.
+
+The DevContainer:
+
+- Builds the image from the root `Dockerfile` with `--platform linux/arm64`.
+- Connects as the `dev` user (passwordless `sudo` is available).
+- Keeps the container alive with VSCode's default command; the entrypoint detects this and skips SSH/password setup.
+- Pre-installs language extensions for Rust, Python, TypeScript, Go, C/C++, C#, and shell scripts.
+
+### Notes
+
+- `updateRemoteUserUID` is disabled because toolchains such as Rust/Cargo and Go are installed system-wide with group-write access. If your host UID does not match the container's `dev` user (UID 1000), file ownership on bind mounts may differ on Linux hosts. On macOS hosts Docker Desktop handles the mapping transparently.
+- If you need Docker inside the container, add the Docker-in-Docker DevContainer feature to `.devcontainer/devcontainer.json`.
+
 ## Usage Examples
 
 ### Rust

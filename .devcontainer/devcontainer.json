@@ -1,0 +1,34 @@
+{
+  "name": "ARM64 DevBox",
+  "build": {
+    "dockerfile": "../Dockerfile",
+    "context": "..",
+    "options": ["--platform=linux/arm64"]
+  },
+  "runArgs": ["--platform=linux/arm64"],
+  "remoteUser": "dev",
+  "containerUser": "dev",
+  "updateRemoteUserUID": false,
+  "postCreateCommand": "bash -lc 'git config --global --add safe.directory \"*\" || true'",
+  "customizations": {
+    "vscode": {
+      "settings": {
+        "terminal.integrated.defaultProfile.linux": "bash",
+        "python.defaultInterpreterPath": "/usr/bin/python3"
+      },
+      "extensions": [
+        "rust-lang.rust-analyzer",
+        "ms-python.python",
+        "charliermarsh.ruff",
+        "ms-python.mypy-type-checker",
+        "ms-vscode.vscode-typescript-next",
+        "esbenp.prettier-vscode",
+        "dbaeumer.vscode-eslint",
+        "golang.go",
+        "llvm-vs-code-extensions.vscode-clangd",
+        "ms-dotnettools.csharp",
+        "mads-hartmann.bash-ide-vscode"
+      ]
+    }
+  }
+}
