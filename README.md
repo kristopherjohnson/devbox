@@ -47,12 +47,12 @@ docker run --platform linux/arm64 -p 2222:22 -d devbox
 
 ### With Mosh support
 
-Mosh requires a UDP port range forwarded into the container:
+Mosh requires a UDP port range forwarded into the container. A small range is used to avoid conflicts with ephemeral ports on the host (especially on macOS):
 
 ```bash
 docker run --platform linux/arm64 \
   -p 2222:22 \
-  -p 60000-61000:60000-61000/udp \
+  -p 60000-60050:60000-60050/udp \
   -d devbox
 ```
 
@@ -91,7 +91,7 @@ ssh -p 2222 dev@localhost
 ### Mosh
 
 ```bash
-mosh dev@localhost --ssh="ssh -p 2222"
+mosh -p 60000-60050 dev@localhost --ssh="ssh -p 2222"
 ```
 
 ## VSCode DevContainer
