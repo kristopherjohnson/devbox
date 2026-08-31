@@ -20,9 +20,12 @@ chown dev:dev /home/dev/.ssh
 AUTH_KEYS="/home/dev/.ssh/authorized_keys"
 
 if [[ -s "$AUTH_KEYS" ]]; then
-	# A key was mounted: lock the file down and disable password auth.
-	chmod 600 "$AUTH_KEYS"
-	chown dev:dev "$AUTH_KEYS"
+	# A key was mounted: disable password auth. Only fix permissions if the
+	# mount is writable; read-only mounts are already protected by the mount.
+	if [[ -w "$AUTH_KEYS" ]]; then
+		chmod 600 "$AUTH_KEYS"
+		chown dev:dev "$AUTH_KEYS"
+	fi
 	sed -i -E 's/^[#[:space:]]*PasswordAuthentication.*/PasswordAuthentication no/' /etc/ssh/sshd_config
 	echo "devbox: using mounted SSH authorized_keys for dev user"
 else
